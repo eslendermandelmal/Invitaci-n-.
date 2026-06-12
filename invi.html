@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Jalas salir?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+}
+
+.contenedor{
+    text-align:center;
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 30px rgba(0,0,0,.4);
+    width:90%;
+    max-width:600px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+p{
+    color:#d1d5db;
+    margin-bottom:30px;
+}
+
+.botones{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.si{
+    background:#22c55e;
+    color:white;
+}
+
+.si:hover{
+    transform:scale(1.08);
+}
+
+.no{
+    background:#ef4444;
+    color:white;
+}
+
+.no:hover{
+    transform:scale(1.08);
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    justify-content:center;
+    align-items:center;
+}
+
+.formulario{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:500px;
+}
+
+.formulario h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.formulario input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:10px;
+}
+
+.pagar{
+    width:100%;
+    margin-top:10px;
+    background:#2563eb;
+    color:white;
+}
+
+.peligro{
+    position:fixed;
+    inset:0;
+    background:black;
+    color:red;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    animation:parpadeo .25s infinite;
+    font-family:Consolas,monospace;
+}
+
+.peligro h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.peligro p{
+    color:white;
+}
+
+#contador{
+    font-size:120px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+@keyframes parpadeo{
+    0%{
+        background:black;
+        color:red;
+    }
+    50%{
+        background:#7f0000;
+        color:white;
+    }
+    100%{
+        background:black;
+        color:red;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <h1>¿Jalas salir?</h1>
+
+    <p>
+        Tengo una propuesta elegante y formal.
+        Selecciona una de las siguientes opciones.
+    </p>
+
+    <div class="botones">
+        <button class="si" onclick="abrirFormulario()">Sí</button>
+        <button class="no" onclick="iniciarPeligro()">No</button>
+    </div>
+</div>
+
+<div class="modal" id="modal">
+    <div class="formulario">
+
+        <h2>Confirmación de Pago</h2>
+
+        <input type="text" placeholder="Nombre del titular">
+
+        <input type="text" placeholder="Número de tarjeta">
+
+        <input type="text" placeholder="MM/AA">
+
+        <input type="password" placeholder="CVV">
+
+        <button class="pagar">Confirmar</button>
+
+    </div>
+</div>
+
+<script>
+
+function abrirFormulario(){
+    document.getElementById("modal").style.display="flex";
+}
+
+function iniciarPeligro(){
+
+document.body.innerHTML=`
+
+<div class="peligro">
+
+<h1>⚠ ADVERTENCIA ⚠</h1>
+
+<p>Error crítico de decisiones detectado.</p>
+
+<div id="contador">15</div>
+
+<p id="mensaje">
+Analizando consecuencias...
+</p>
+
+</div>
+
+`;
+
+const mensajes=[
+"Contactando al Departamento Internacional de Malas Decisiones...",
+"Calculando nivel de arrepentimiento...",
+"Confiscando privilegios imaginarios...",
+"Notificando al Consejo Supremo de los Tacos...",
+"Preparando informe confidencial...",
+"Buscando explicación lógica...",
+"Error: explicación no encontrada...",
+"Nivel de decepción detectado: 99%...",
+"Generando reporte definitivo...",
+"Finalizando proceso..."
+];
+
+let tiempo=15;
+let indice=0;
+
+const contador=document.getElementById("contador");
+const mensaje=document.getElementById("mensaje");
+
+const intervalo=setInterval(()=>{
+
+tiempo--;
+contador.textContent=tiempo;
+
+if(indice<mensajes.length){
+mensaje.textContent=mensajes[indice];
+indice++;
+}
+
+if(tiempo<=0){
+
+clearInterval(intervalo);
+
+document.body.innerHTML=`
+
+<div class="peligro">
+
+<h1>SISTEMA SATURADO</h1>
+
+<p>Cerrando página...</p>
+
+</div>
+
+`;
+
+setTimeout(()=>{
+
+window.close();
+
+setTimeout(()=>{
+location.href="about:blank";
+},500);
+
+},2000);
+
+}
+
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>
